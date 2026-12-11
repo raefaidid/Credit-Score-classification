@@ -582,7 +582,7 @@ Each task must also clear the standing Definition of Done in `tasks/plan.md`.
 
 ## Task 17: Implement the headless CLI pipeline and integration tests
 
-**Status:** [ ] Not started
+**Status:** [x] Completed
 
 **Description:** Wire clean → transform → reduce → evaluate into the CLI, then prove the full pipeline, leakage guards and determinism on a fixture.
 
