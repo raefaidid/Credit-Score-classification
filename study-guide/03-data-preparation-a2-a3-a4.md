@@ -54,9 +54,9 @@ Topic 3 defines **Data Transformation** as converting data into forms appropriat
 ### Step-by-Step: What Happens When You Click `Run transformation`
 1. **Attribute Construction (PDF Task A3.3 — WEKA equivalent: `AddExpression`):**
    We construct **3 domain features** (inspired by financial risk analysis and Yan et al., 2025):
-   - **`Debt_to_Income`** $= \frac{\text{Outstanding\_Debt}}{\text{Annual\_Income}}$ (measures debt burden relative to yearly income).
-   - **`EMI_to_Income`** $= \frac{\text{Total\_EMI\_per\_month}}{\text{Monthly\_Inhand\_Salary}}$ (measures monthly loan repayment pressure).
-   - **`Total_Accounts`** $= \text{Num\_Bank\_Accounts} + \text{Num\_Credit\_Card}$ (total active banking products).
+   - **`Debt_to_Income`** $`= \frac{\text{Outstanding\_Debt}}{\text{Annual\_Income}}`$ (measures debt burden relative to yearly income).
+   - **`EMI_to_Income`** $`= \frac{\text{Total\_EMI\_per\_month}}{\text{Monthly\_Inhand\_Salary}}`$ (measures monthly loan repayment pressure).
+   - **`Total_Accounts`** $`= \text{Num\_Bank\_Accounts} + \text{Num\_Credit\_Card}`$ (total active banking products).
 2. **Ordinal Encoding (PDF Task A3.4 — Other specific processes):**
    - `Credit_Mix` has a natural rank order (Topic 2, Slide 16: Ordinal attributes). We map:
      - `Bad` $\rightarrow 0$, `Standard` $\rightarrow 1$, `Good` $\rightarrow 2$ (stored as **`Credit_Mix_Ord`**).
