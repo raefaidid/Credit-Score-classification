@@ -105,7 +105,7 @@ Cross-cutting: Task 2's `screenshots.py` is used by every page; Task 4's `previe
 ### Phase 4: Modeling
 
 - [x] Task 11 — Implement the J48 model and evaluation protocols
-- [ ] Task 12 — Implement WEKA-style metrics and result persistence
+- [x] Task 12 — Implement WEKA-style metrics and result persistence
 - [ ] Task 13 — Build the Modeling page with run panels and tree visualisers
 
 ### Checkpoint 6: Modeling

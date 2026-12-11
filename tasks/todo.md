@@ -407,7 +407,7 @@ Each task must also clear the standing Definition of Done in `tasks/plan.md`.
 
 ## Task 12: Implement WEKA-style metrics and result persistence
 
-**Status:** [ ] Not started
+**Status:** [x] Completed
 
 **Description:** Turn `RunResult` into the WEKA-style report (accuracy, error rate, confusion matrix and per-class precision/recall/F-measure) and persist it deterministically.
 
