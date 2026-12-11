@@ -13,7 +13,7 @@ Each task must also clear the standing Definition of Done in `tasks/plan.md`.
 
 ## Task 1: Scaffold the uv project, dependencies, config and theme
 
-**Status:** [ ] Not started
+**Status:** [x] Completed
 
 **Description:** Create the runnable project skeleton: a `uv`-managed Python package, pinned runtime/dev dependencies, the central `config.py` constants, Streamlit theme, and the test harness. This is the only foundation task with no user-facing page.
 

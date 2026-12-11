@@ -55,7 +55,7 @@ Cross-cutting: Task 2's `screenshots.py` is used by every page; Task 4's `previe
 
 ### Phase 1: Foundation and first page
 
-- [ ] Task 1 — Scaffold the uv project, dependencies, config constants, theme and test harness
+- [x] Task 1 — Scaffold the uv project, dependencies, config constants, theme and test harness
 - [ ] Task 2 — Build the app shell, watermark/screenshot mode and Business Understanding page
 
 ### Checkpoint 1: Foundation and Business Understanding
