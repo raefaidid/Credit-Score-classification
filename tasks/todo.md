@@ -506,7 +506,7 @@ Each task must also clear the standing Definition of Done in `tasks/plan.md`.
 
 ## Task 15: Build the Evaluation page with charts and XLSX download
 
-**Status:** [ ] Not started
+**Status:** [x] Completed
 
 **Description:** Deliver the Evaluation vertical slice with the feature-set and processed-vs-reduced chart, delta table, confusion matrices, limitations note and Excel download.
 

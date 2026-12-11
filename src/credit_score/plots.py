@@ -89,3 +89,18 @@ def tree_png(
     figure.savefig(buffer, format="png", dpi=170, bbox_inches="tight")
     plt.close(figure)
     return buffer.getvalue()
+
+
+def comparison_chart(table: pd.DataFrame) -> Figure:
+    figure = px.bar(
+        table,
+        x="Feature set",
+        y="Accuracy",
+        color="Dataset",
+        barmode="group",
+        text="Accuracy",
+        title="Processed vs reduced accuracy",
+        color_discrete_sequence=["#0f766e", "#b45309"],
+    )
+    figure.update_layout(margin=dict(l=10, r=10, t=50, b=10))
+    return figure

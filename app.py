@@ -8,6 +8,7 @@ from app_pages import (
     business_understanding,
     data_preparation,
     data_understanding,
+    evaluation,
     modeling,
 )
 from credit_score import screenshots
@@ -46,6 +47,12 @@ page = st.navigation(
             title="Modeling",
             icon="🌳",
             url_path="modeling",
+        ),
+        st.Page(
+            evaluation.render,
+            title="Evaluation",
+            icon="📊",
+            url_path="evaluation",
         ),
     ]
 )
