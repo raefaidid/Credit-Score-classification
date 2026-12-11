@@ -547,7 +547,7 @@ Each task must also clear the standing Definition of Done in `tasks/plan.md`.
 
 ## Task 16: Build the Deployment page, model card and screenshot checklist
 
-**Status:** [ ] Not started
+**Status:** [x] Completed
 
 **Description:** Deliver the final page: model card, artifact index and presentation/screenshot guidance, with no scoring or team roster.
 

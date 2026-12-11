@@ -8,6 +8,7 @@ from app_pages import (
     business_understanding,
     data_preparation,
     data_understanding,
+    deployment,
     evaluation,
     modeling,
 )
@@ -53,6 +54,12 @@ page = st.navigation(
             title="Evaluation",
             icon="📊",
             url_path="evaluation",
+        ),
+        st.Page(
+            deployment.render,
+            title="Deployment",
+            icon="🚀",
+            url_path="deployment",
         ),
     ]
 )
