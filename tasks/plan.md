@@ -115,7 +115,7 @@ Cross-cutting: Task 2's `screenshots.py` is used by every page; Task 4's `previe
 
 ### Phase 5: Evaluation
 
-- [ ] Task 14 — Implement feature-set and processed-vs-reduced comparison, deltas and Excel export
+- [x] Task 14 — Implement feature-set and processed-vs-reduced comparison, deltas and Excel export
 - [ ] Task 15 — Build the Evaluation page with charts, limitations note and XLSX download
 
 ### Checkpoint 7: Evaluation

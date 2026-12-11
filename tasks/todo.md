@@ -478,7 +478,7 @@ Each task must also clear the standing Definition of Done in `tasks/plan.md`.
 
 ## Task 14: Implement feature-set and processed-vs-reduced comparison, deltas and Excel export
 
-**Status:** [ ] Not started
+**Status:** [x] Completed
 
 **Description:** Build the evaluation layer that compares the three feature sets and processed-vs-reduced results, computes deltas, generates evidence-based discussion bullets and writes the required Excel chart.
 
