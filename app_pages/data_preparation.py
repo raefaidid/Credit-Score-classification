@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import pandas as pd
 import streamlit as st
 
 from credit_score import config
@@ -10,6 +11,7 @@ from credit_score.artifacts import record_artifact
 from credit_score.cleaning import clean_data, decision_log
 from credit_score.data import load_train, sample_frame
 from credit_score.preview import render_table_png
+from credit_score.transformation import transform_data
 
 
 def _a2_cleaning() -> None:
@@ -64,6 +66,85 @@ def _a2_cleaning() -> None:
             )
 
 
+def _a3_transformation() -> None:
+    st.markdown("### A3 Transformation")
+    st.caption(
+        "A3.1 normalisation review · A3.2 discretisation · "
+        "A3.3 construction · A3.4 ordinal encoding"
+    )
+
+    if not config.CLEANED_PATH.exists():
+        st.info("Run A2 cleaning first. A3 reads `file_cleaned.arff`.")
+        return
+
+    if st.button("Run transformation", key="run_transformation", type="primary"):
+        cleaned = read_arff(config.CLEANED_PATH)
+        with st.spinner("Transforming data..."):
+            processed, log = transform_data(cleaned)
+            path = write_arff(processed, config.PROCESSED_PATH, "credit_score_processed")
+            record_artifact(
+                "transformation",
+                path,
+                {
+                    "construction": 3,
+                    "ordinal": 2,
+                    "discretisation": 2,
+                    "normalisation": "not applied",
+                },
+                seed=config.SEED,
+                rows=len(processed),
+                columns=len(processed.columns),
+            )
+        st.session_state["processed_preview"] = processed.head(20)
+        st.session_state["transformation_log"] = log
+        st.success(f"Wrote {path.name}: {len(processed):,} rows × {len(processed.columns)} columns")
+
+    if "transformation_log" in st.session_state:
+        st.markdown("#### Ordinal mapping")
+        st.dataframe(
+            pd.DataFrame(
+                [
+                    {"Attribute": "Credit_Mix", "Mapping": "Bad=0, Standard=1, Good=2"},
+                    {
+                        "Attribute": "Payment_of_Min_Amount",
+                        "Mapping": "No=0, Yes=1 (NM treated as missing)",
+                    },
+                ]
+            ),
+            use_container_width=True,
+            hide_index=True,
+        )
+        st.markdown("#### Transformation log")
+        st.dataframe(
+            st.session_state["transformation_log"],
+            use_container_width=True,
+            hide_index=True,
+        )
+
+    preview = st.session_state.get("processed_preview")
+    if preview is None and config.PROCESSED_PATH.exists():
+        preview = read_arff(config.PROCESSED_PATH).head(20)
+
+    if preview is not None:
+        st.markdown("#### A3.5 — Processed dataset: first 20 rows, all columns")
+        st.dataframe(preview, use_container_width=True, hide_index=True)
+        png = render_table_png(preview, "Processed data — first 20 rows, all columns")
+        st.image(png, caption="Screenshot-ready processed preview")
+        st.download_button(
+            "Download 20-row PNG",
+            data=png,
+            file_name="file_processed_first_20.png",
+            mime="image/png",
+        )
+        if config.PROCESSED_PATH.exists():
+            st.download_button(
+                "Download file_processed.arff",
+                data=config.PROCESSED_PATH.read_bytes(),
+                file_name="file_processed.arff",
+                mime="text/plain",
+            )
+
+
 def render() -> None:
     st.title("Data Preparation")
     st.caption("CRISP-DM Phase 3 of 6 · A2, A3 and A4")
@@ -72,6 +153,6 @@ def render() -> None:
     with a2:
         _a2_cleaning()
     with a3:
-        st.info("A3 Transformation is implemented in the next task.")
+        _a3_transformation()
     with a4:
         st.info("A4 Reduction is implemented in a later task.")

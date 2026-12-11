@@ -268,7 +268,7 @@ Each task must also clear the standing Definition of Done in `tasks/plan.md`.
 
 ## Task 8: Build the A3 Transformation tab and `file_processed.arff` download
 
-**Status:** [ ] Not started
+**Status:** [x] Completed
 
 **Description:** Deliver the A3 vertical slice with the ordinal mapping table, transformation log and processed dataset export.
 

@@ -87,7 +87,7 @@ Cross-cutting: Task 2's `screenshots.py` is used by every page; Task 4's `previe
 - [ ] Human review before Task 7
 
 - [x] Task 7 — Implement the A3 transformation engine
-- [ ] Task 8 — Build the A3 Transformation tab and `file_processed.arff` download
+- [x] Task 8 — Build the A3 Transformation tab and `file_processed.arff` download
 
 ### Checkpoint 4: Transformation
 - [ ] Constructed attributes, ordinal mappings and report-only bands are correct
