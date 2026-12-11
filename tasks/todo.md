@@ -613,7 +613,7 @@ Each task must also clear the standing Definition of Done in `tasks/plan.md`.
 
 ## Task 18: Run screenshot/visual QA, performance checks and final acceptance
 
-**Status:** [ ] Not started
+**Status:** [x] Completed
 
 **Description:** Final hardening pass: verify screenshot readiness on all six pages, run the full 100k pipeline, check performance and coverage, and record evidence for every spec success criterion.
 

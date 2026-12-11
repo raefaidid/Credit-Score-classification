@@ -127,7 +127,7 @@ Cross-cutting: Task 2's `screenshots.py` is used by every page; Task 4's `previe
 
 - [x] Task 16 — Build the Deployment page, model card and screenshot checklist
 - [x] Task 17 — Implement the headless CLI pipeline and integration/leakage/determinism tests
-- [ ] Task 18 — Run screenshot/visual QA, full-data performance checks and final acceptance
+- [x] Task 18 — Run screenshot/visual QA, full-data performance checks and final acceptance
 
 ### Checkpoint 8: Complete
 - [ ] All 16 spec success criteria are evidenced
