@@ -86,7 +86,7 @@ Cross-cutting: Task 2's `screenshots.py` is used by every page; Task 4's `previe
 - [ ] 20-row all-column preview works
 - [ ] Human review before Task 7
 
-- [ ] Task 7 — Implement the A3 transformation engine
+- [x] Task 7 — Implement the A3 transformation engine
 - [ ] Task 8 — Build the A3 Transformation tab and `file_processed.arff` download
 
 ### Checkpoint 4: Transformation

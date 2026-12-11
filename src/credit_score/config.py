@@ -30,7 +30,7 @@ TARGET = "Credit_Score"
 ID_COLUMNS = ("ID", "Customer_ID", "Name", "SSN")
 CLASS_ORDER = ("Good", "Poor", "Standard")
 
-SENTINELS = ("", "NA", "_", "_______")
+SENTINELS = ("", "NA", "_", "_______", "NM")
 CREDIT_HISTORY_COLUMN = "Credit_History_Age"
 CREDIT_HISTORY_MONTHS = "Credit_History_Months"
 

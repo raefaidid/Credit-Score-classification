@@ -238,7 +238,7 @@ Each task must also clear the standing Definition of Done in `tasks/plan.md`.
 
 ## Task 7: Implement the A3 transformation engine
 
-**Status:** [ ] Not started
+**Status:** [x] Completed
 
 **Description:** Add construction, ordinal encoding and discretisation in a deterministic, documented transformation pipeline that produces the processed frame and a transformation log. Normalisation is reviewed but not applied.
 
