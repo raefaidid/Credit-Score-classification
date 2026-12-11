@@ -94,7 +94,7 @@ Cross-cutting: Task 2's `screenshots.py` is used by every page; Task 4's `previe
 - [ ] `file_processed.arff` re-reads cleanly
 - [ ] Human review before Task 9
 
-- [ ] Task 9 — Implement the A4 reduction engine
+- [x] Task 9 — Implement the A4 reduction engine
 - [ ] Task 10 — Build the A4 Reduction tab and `file_reduced.arff` download
 
 ### Checkpoint 5: Reduction

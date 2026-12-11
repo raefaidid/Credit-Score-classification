@@ -307,7 +307,7 @@ Each task must also clear the standing Definition of Done in `tasks/plan.md`.
 
 ## Task 9: Implement the A4 reduction engine
 
-**Status:** [ ] Not started
+**Status:** [x] Completed
 
 **Description:** Add information-gain ranking and three feature-set modes (`all`, `domain`, `infogain`) with strict 10–15 feature validation for the exported reduced dataset.
 
