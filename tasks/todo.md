@@ -197,7 +197,7 @@ Each task must also clear the standing Definition of Done in `tasks/plan.md`.
 
 ## Task 6: Build the A2 Cleaning tab and `file_cleaned.arff` download
 
-**Status:** [ ] Not started
+**Status:** [x] Completed
 
 **Description:** Deliver the A2 vertical slice: a Data Preparation page with a runnable Cleaning tab, decision log, artifact write and screenshot-ready preview.
 
