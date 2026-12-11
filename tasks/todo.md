@@ -378,7 +378,7 @@ Each task must also clear the standing Definition of Done in `tasks/plan.md`.
 
 ## Task 11: Implement the J48 model and evaluation protocols
 
-**Status:** [ ] Not started
+**Status:** [x] Completed
 
 **Description:** Add deterministic J48 construction and the required evaluation protocols, returning a stable `RunResult` contract for the metrics layer and UI.
 
