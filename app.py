@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import streamlit as st
 
-from app_pages import business_understanding
+from app_pages import business_understanding, data_understanding
 from credit_score import screenshots
 
 st.set_page_config(
@@ -23,6 +23,12 @@ page = st.navigation(
             title="Business Understanding",
             icon="💡",
             url_path="business-understanding",
+        ),
+        st.Page(
+            data_understanding.render,
+            title="Data Understanding",
+            icon="🔍",
+            url_path="data-understanding",
         ),
     ]
 )

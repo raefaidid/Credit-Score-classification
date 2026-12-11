@@ -121,7 +121,7 @@ Each task must also clear the standing Definition of Done in `tasks/plan.md`.
 
 ## Task 4: Build the Data Understanding page
 
-**Status:** [ ] Not started
+**Status:** [x] Completed
 
 **Description:** Deliver the Data Understanding vertical slice with the information density of a WEKA Preprocess panel, including the raw 20-row screenshot preview.
 
