@@ -2,9 +2,16 @@
 
 from __future__ import annotations
 
+import io
+
+import matplotlib
 import pandas as pd
 import plotly.express as px
 from plotly.graph_objects import Figure
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
 
 
 def class_distribution_chart(distribution: pd.DataFrame) -> Figure:
@@ -56,3 +63,29 @@ def confusion_matrix_chart(matrix: list[list[int]], labels: tuple[str, ...]) -> 
     )
     figure.update_layout(margin=dict(l=10, r=10, t=50, b=10))
     return figure
+
+
+def tree_png(
+    model: DecisionTreeClassifier,
+    feature_names: list[str],
+    class_names: list[str],
+    *,
+    max_depth: int = 3,
+) -> bytes:
+    """Render a bounded-depth J48-equivalent tree for screenshots."""
+    figure, axis = plt.subplots(figsize=(18, 9))
+    plot_tree(
+        model,
+        feature_names=feature_names,
+        class_names=list(class_names),
+        filled=True,
+        rounded=True,
+        fontsize=7,
+        max_depth=max_depth,
+        ax=axis,
+    )
+    figure.text(0.99, 0.01, "GROUP_4", ha="right", va="bottom", fontsize=7, alpha=0.45)
+    buffer = io.BytesIO()
+    figure.savefig(buffer, format="png", dpi=170, bbox_inches="tight")
+    plt.close(figure)
+    return buffer.getvalue()

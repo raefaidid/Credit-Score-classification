@@ -4,7 +4,12 @@ from __future__ import annotations
 
 import streamlit as st
 
-from app_pages import business_understanding, data_preparation, data_understanding
+from app_pages import (
+    business_understanding,
+    data_preparation,
+    data_understanding,
+    modeling,
+)
 from credit_score import screenshots
 
 st.set_page_config(
@@ -35,6 +40,12 @@ page = st.navigation(
             title="Data Preparation",
             icon="🧹",
             url_path="data-preparation",
+        ),
+        st.Page(
+            modeling.render,
+            title="Modeling",
+            icon="🌳",
+            url_path="modeling",
         ),
     ]
 )

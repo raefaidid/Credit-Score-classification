@@ -436,7 +436,7 @@ Each task must also clear the standing Definition of Done in `tasks/plan.md`.
 
 ## Task 13: Build the Modeling page with run panels and tree visualisers
 
-**Status:** [ ] Not started
+**Status:** [x] Completed
 
 **Description:** Deliver the Modeling vertical slice: select dataset stage and protocol, run J48, inspect a WEKA-style panel and export the best trees.
 

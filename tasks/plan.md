@@ -106,7 +106,7 @@ Cross-cutting: Task 2's `screenshots.py` is used by every page; Task 4's `previe
 
 - [x] Task 11 — Implement the J48 model and evaluation protocols
 - [x] Task 12 — Implement WEKA-style metrics and result persistence
-- [ ] Task 13 — Build the Modeling page with run panels and tree visualisers
+- [x] Task 13 — Build the Modeling page with run panels and tree visualisers
 
 ### Checkpoint 6: Modeling
 - [ ] J48-equivalent matrix runs for 10/20-fold CV, 70:30 and 80:20
