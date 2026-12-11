@@ -1,0 +1,29 @@
+"""Streamlit entry point for the Credit Score CRISP-DM Explorer."""
+
+from __future__ import annotations
+
+import streamlit as st
+
+from app_pages import business_understanding
+from credit_score import screenshots
+
+st.set_page_config(
+    page_title="Credit Score CRISP-DM Explorer",
+    page_icon="💳",
+    layout="wide",
+)
+
+screenshots.apply_page_chrome()
+screenshots.render_sidebar()
+
+page = st.navigation(
+    [
+        st.Page(
+            business_understanding.render,
+            title="Business Understanding",
+            icon="💡",
+            url_path="business-understanding",
+        ),
+    ]
+)
+page.run()

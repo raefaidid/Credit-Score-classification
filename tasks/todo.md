@@ -49,7 +49,7 @@ Each task must also clear the standing Definition of Done in `tasks/plan.md`.
 
 ## Task 2: Build the app shell, watermark/screenshot mode and Business Understanding page
 
-**Status:** [ ] Not started
+**Status:** [x] Completed
 
 **Description:** Deliver the first vertical slice: a working Streamlit shell with the watermark and screenshot mode, plus the complete Business Understanding page. Later tasks add the remaining pages to the same navigation.
 
