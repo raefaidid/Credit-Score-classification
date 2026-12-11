@@ -336,7 +336,7 @@ Each task must also clear the standing Definition of Done in `tasks/plan.md`.
 
 ## Task 10: Build the A4 Reduction tab and `file_reduced.arff` download
 
-**Status:** [ ] Not started
+**Status:** [x] Completed
 
 **Description:** Deliver the A4 vertical slice with ranking display, three set options, reduced export and preview.
 

@@ -11,6 +11,7 @@ from credit_score.artifacts import record_artifact
 from credit_score.cleaning import clean_data, decision_log
 from credit_score.data import load_train, sample_frame
 from credit_score.preview import render_table_png
+from credit_score.reduction import reduce_data
 from credit_score.transformation import transform_data
 
 
@@ -145,6 +146,66 @@ def _a3_transformation() -> None:
             )
 
 
+def _a4_reduction() -> None:
+    st.markdown("### A4 Reduction")
+    st.caption("A4.1 ranking · A4.2 feature-set comparison on Evaluation · A4.3 file_reduced.arff")
+
+    if not config.PROCESSED_PATH.exists():
+        st.info("Run A3 transformation first. A4 reads `file_processed.arff`.")
+        return
+
+    if st.button("Run reduction", key="run_reduction", type="primary"):
+        processed = read_arff(config.PROCESSED_PATH)
+        with st.spinner("Ranking and selecting features..."):
+            reduced, selected, ranking = reduce_data(processed, "infogain", k=config.INFOGAIN_TOP_K)
+            path = write_arff(reduced, config.REDUCED_PATH, "credit_score_reduced")
+            record_artifact(
+                "reduction",
+                path,
+                {"feature_set": "infogain", "k": config.INFOGAIN_TOP_K},
+                seed=config.SEED,
+                rows=len(reduced),
+                columns=len(reduced.columns),
+            )
+        st.session_state["reduced_preview"] = reduced.head(20)
+        st.session_state["selected_features"] = selected
+        st.session_state["feature_ranking"] = ranking
+        st.success(f"Wrote {path.name}: {len(selected)} features + target")
+
+    if "selected_features" in st.session_state:
+        st.markdown("#### Selected info-gain features")
+        st.write(", ".join(st.session_state["selected_features"]))
+        st.markdown("#### Ranking")
+        st.dataframe(
+            st.session_state["feature_ranking"].head(20),
+            use_container_width=True,
+            hide_index=True,
+        )
+
+    preview = st.session_state.get("reduced_preview")
+    if preview is None and config.REDUCED_PATH.exists():
+        preview = read_arff(config.REDUCED_PATH).head(20)
+
+    if preview is not None:
+        st.markdown("#### A4.3 — Reduced dataset: first 20 rows, all columns")
+        st.dataframe(preview, use_container_width=True, hide_index=True)
+        png = render_table_png(preview, "Reduced data — first 20 rows, all columns")
+        st.image(png, caption="Screenshot-ready reduced preview")
+        st.download_button(
+            "Download 20-row PNG",
+            data=png,
+            file_name="file_reduced_first_20.png",
+            mime="image/png",
+        )
+        if config.REDUCED_PATH.exists():
+            st.download_button(
+                "Download file_reduced.arff",
+                data=config.REDUCED_PATH.read_bytes(),
+                file_name="file_reduced.arff",
+                mime="text/plain",
+            )
+
+
 def render() -> None:
     st.title("Data Preparation")
     st.caption("CRISP-DM Phase 3 of 6 · A2, A3 and A4")
@@ -155,4 +216,4 @@ def render() -> None:
     with a3:
         _a3_transformation()
     with a4:
-        st.info("A4 Reduction is implemented in a later task.")
+        _a4_reduction()
