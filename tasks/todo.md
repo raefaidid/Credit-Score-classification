@@ -165,7 +165,7 @@ Each task must also clear the standing Definition of Done in `tasks/plan.md`.
 
 ## Task 5: Implement ARFF I/O and the A2 cleaning engine
 
-**Status:** [ ] Not started
+**Status:** [x] Completed
 
 **Description:** Build the artifact writer/reader and the cleaning engine that turns raw data into `file_cleaned.arff`, including sentinel cleanup, domain rules, imputation, duplicate removal, outlier winsorising and a decision report.
 

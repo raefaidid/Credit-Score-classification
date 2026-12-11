@@ -77,7 +77,7 @@ Cross-cutting: Task 2's `screenshots.py` is used by every page; Task 4's `previe
 
 ### Phase 3: Data Preparation
 
-- [ ] Task 5 — Implement ARFF I/O and the A2 cleaning engine
+- [x] Task 5 — Implement ARFF I/O and the A2 cleaning engine
 - [ ] Task 6 — Build the A2 Cleaning tab and `file_cleaned.arff` download
 
 ### Checkpoint 3: Cleaning

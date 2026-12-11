@@ -44,7 +44,7 @@ def coerce_numeric(frame: pd.DataFrame, columns: list[str] | None = None) -> pd.
     targets = columns if columns is not None else config.NUMERIC_COLUMNS
     for column in targets:
         if column in coerced.columns:
-            coerced[column] = pd.to_numeric(coerced[column], errors="coerce")
+            coerced[column] = pd.to_numeric(coerced[column], errors="coerce").astype("float64")
     return coerced
 
 
