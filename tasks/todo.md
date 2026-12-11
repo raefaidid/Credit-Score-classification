@@ -91,7 +91,7 @@ Each task must also clear the standing Definition of Done in `tasks/plan.md`.
 
 ## Task 3: Implement data loading, sentinel parsing and profiling
 
-**Status:** [ ] Not started
+**Status:** [x] Completed
 
 **Description:** Add the reusable data layer that reads the CSVs without mutation, normalizes sentinel values, parses `Credit_History_Age`, and computes the WEKA-style attribute/numeric/nominal profiles used by the Data Understanding page and later cleaning.
 

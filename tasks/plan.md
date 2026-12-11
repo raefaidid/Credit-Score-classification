@@ -66,7 +66,7 @@ Cross-cutting: Task 2's `screenshots.py` is used by every page; Task 4's `previe
 
 ### Phase 2: Data Understanding
 
-- [ ] Task 3 — Implement data loading, sentinel parsing and profiling
+- [x] Task 3 — Implement data loading, sentinel parsing and profiling
 - [ ] Task 4 — Build the Data Understanding page with WEKA-style profiles and preview PNG
 
 ### Checkpoint 2: Data Understanding
